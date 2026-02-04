@@ -9,8 +9,8 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Scrollytelling Portfolio",
-  description: "A cinematic developer portfolio.",
+  title: "Trilok N. - Portfolio",
+  description: "Information Science Engineering student at Global Academy of Technology. Frontend Developer specializing in React and healthcare technology.",
 };
 
 export default function RootLayout({

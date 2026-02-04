@@ -14,15 +14,15 @@ export default function Overlay({ scrollYProgress }: { scrollYProgress: any }) {
   const y3 = useTransform(scrollYProgress, [0.5, 0.8], [50, -50]);
 
   return (
-    <div className="absolute inset-0 pointer-events-none z-10 flex flex-col justify-center text-white mix-blend-difference">
+    <div className="absolute inset-0 pointer-events-none z-10 flex flex-col justify-center text-white">
         {/* Section 1 */}
         <motion.div 
             style={{ opacity: opacity1, y: y1 }}
             className="absolute inset-0 flex items-center justify-center p-8"
         >
             <div className="text-center">
-                <h1 className="text-6xl md:text-8xl font-bold tracking-tight mb-4">Mohammed Fawaz.</h1>
-                <p className="text-xl md:text-2xl font-light text-gray-300">Full Stack Developer.</p>
+                <h1 className="text-6xl md:text-8xl font-bold tracking-tight mb-4 text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]">Trilok N.</h1>
+                <p className="text-xl md:text-2xl font-light text-gray-200 drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]">Information Science Engineering Student.</p>
             </div>
         </motion.div>
 
@@ -32,7 +32,7 @@ export default function Overlay({ scrollYProgress }: { scrollYProgress: any }) {
             className="absolute inset-0 flex items-center justify-start p-8 md:p-24"
         >
             <div className="max-w-2xl">
-                <h2 className="text-5xl md:text-7xl font-bold leading-tight">Building scalable <br/><span className="text-blue-500">microservices</span> & web apps.</h2>
+                <h2 className="text-5xl md:text-7xl font-bold leading-tight text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]">Training in <br/><span className="text-blue-400 drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]">Full Stack</span> & Data Analytics.</h2>
             </div>
         </motion.div>
 
@@ -42,7 +42,7 @@ export default function Overlay({ scrollYProgress }: { scrollYProgress: any }) {
             className="absolute inset-0 flex items-center justify-end p-8 md:p-24 text-right"
         >
             <div className="max-w-2xl">
-                <h2 className="text-5xl md:text-7xl font-bold leading-tight">Expertise in Next.js, <br/><span className="text-purple-500">Node.js</span> & Cloud.</h2>
+                <h2 className="text-5xl md:text-7xl font-bold leading-tight text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]">Learning React, <br/><span className="text-purple-400 drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]">Python</span> & Healthcare Tech.</h2>
             </div>
         </motion.div>
     </div>

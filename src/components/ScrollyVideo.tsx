@@ -1,6 +1,6 @@
 "use client";
 
-import { useScroll, useSpring, useMotionValueEvent, motion, MotionValue } from "framer-motion";
+import { useScroll, useMotionValueEvent, MotionValue } from "framer-motion";
 import { useEffect, useRef, ReactNode } from "react";
 
 interface ScrollyVideoProps {
@@ -11,6 +11,7 @@ interface ScrollyVideoProps {
 export default function ScrollyVideo({ src, children }: ScrollyVideoProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
+  const rafRef = useRef<number | null>(null);
 
   // Scroll progress for the container
   const { scrollYProgress } = useScroll({
@@ -18,24 +19,39 @@ export default function ScrollyVideo({ src, children }: ScrollyVideoProps) {
     offset: ["start start", "end end"],
   });
 
-  // Smooth out the scroll value
-  const springScroll = useSpring(scrollYProgress, {
-    damping: 50,
-    stiffness: 400,
-  });
+  // Ensure video is loaded and ready
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
 
-  // Update video time based on scroll
-  useMotionValueEvent(springScroll, "change", (latest) => {
-    if (videoRef.current && videoRef.current.duration) {
-       // Check if duration is valid (readyState > 0)
-       if (videoRef.current.readyState > 0) {
-          videoRef.current.currentTime = latest * videoRef.current.duration;
-       }
+    const handleLoadedMetadata = () => {
+      video.currentTime = 0;
+    };
+
+    video.addEventListener('loadedmetadata', handleLoadedMetadata);
+    return () => video.removeEventListener('loadedmetadata', handleLoadedMetadata);
+  }, []);
+
+  // Update video time based on scroll with RAF for smoother performance
+  useMotionValueEvent(scrollYProgress, "change", (latest) => {
+    if (rafRef.current !== null) {
+      cancelAnimationFrame(rafRef.current);
     }
+
+    rafRef.current = requestAnimationFrame(() => {
+      const video = videoRef.current;
+      if (video && video.duration && video.readyState >= 2) {
+        const targetTime = latest * video.duration;
+        // Only update if difference is significant to reduce jank
+        if (Math.abs(video.currentTime - targetTime) > 0.01) {
+          video.currentTime = targetTime;
+        }
+      }
+    });
   });
 
   return (
-    <div ref={containerRef} className="relative h-[400vh]">
+    <div ref={containerRef} className="relative h-[200vh]">
       <div className="sticky top-0 h-screen w-full overflow-hidden">
         <video
           ref={videoRef}
@@ -44,9 +60,10 @@ export default function ScrollyVideo({ src, children }: ScrollyVideoProps) {
           muted
           playsInline
           preload="auto"
+          style={{ transform: 'translateZ(0)' }}
         />
-        {/* Render children (Overlay) passing the springScroll value */}
-        {children && children(springScroll)}
+        {/* Render children (Overlay) passing the scrollYProgress value */}
+        {children && children(scrollYProgress)}
       </div>
     </div>
   );

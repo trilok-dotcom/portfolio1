@@ -6,134 +6,72 @@ import { useState } from "react";
 // Project Data with Media & Layout Configuration
 const projects = [
   {
-    id: "elite-hotel",
-    title: "Elite Hotel",
-    category: "Full Stack • Microservices",
-    description: "Scalable hotel management system with 5+ Node.js services.",
-    longDescription: "A comprehensive Microservices-based Hotel Management System designed to streamline reservations, billing, and housekeeping. Built with a focus on scalability and service isolation.",
-    techStack: ["Node.js", "Docker", "Kubernetes", "Redis", "RabbitMQ", "Next.js"],
-    repo: "https://github.com/fawazv/Elite-hotel",
+    id: "rehabilitation-dashboard",
+    title: "Rehabilitation Analytics Dashboard",
+    category: "Frontend • Healthcare Tech",
+    description: "Web analytics dashboard for monitoring children's rehabilitation progress.",
+    longDescription: "Developed a web analytics dashboard to visualize rehabilitation progress of children with cerebral palsy. Integrated Raspberry Pi sensor data into visual progress reports for doctors and parents, improving transparency in therapy monitoring.",
+    techStack: ["HTML", "CSS", "JavaScript", "Raspberry Pi Integration"],
+    repo: "https://github.com/trilokn2806",
     demo: "#",
     color: "from-blue-600/20 to-cyan-500/20",
     hoverColor: "group-hover:from-blue-600/40 group-hover:to-cyan-500/40",
     span: "md:col-span-2 md:row-span-2",
     mediaType: "image",
-    // Abstract Network/Server for Grid
-    mediaUrl: "https://images.pexels.com/photos/2582937/pexels-photo-2582937.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
-    // Code/Structure Demo for Modal
-    demoUrl: "https://images.pexels.com/photos/1181467/pexels-photo-1181467.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1"
+    mediaUrl: "https://images.pexels.com/photos/8516748/pexels-photo-8516748.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
+    demoUrl: "https://images.pexels.com/photos/7089020/pexels-photo-7089020.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1"
   },
   {
-    id: "nxtcart",
-    title: "Nxtcart",
-    category: "E-Commerce",
-    description: "Modern shopping platform with automated workflows.",
-    longDescription: "A modern e-commerce application featuring secure authentication, payment processing with Stripe/PayPal, and a robust admin dashboard for product management.",
-    techStack: ["Next.js", "TypeScript", "Stripe", "MongoDB", "Shadcn UI"],
-    repo: "https://github.com/fawazv/nxt-cart",
+    id: "shishucare",
+    title: "ShishuCare",
+    category: "Mini Project • Mobile-First",
+    description: "Vaccination alert system for parents with Firebase notifications.",
+    longDescription: "A vaccination reminder application that alerts parents on upcoming vaccination schedules and stores vaccination history. Built with mobile-first design approach and Firebase for real-time notifications.",
+    techStack: ["HTML", "CSS", "JavaScript", "Firebase"],
+    repo: "https://github.com/trilokn2806",
     demo: "#",
     color: "from-purple-600/20 to-pink-500/20",
     hoverColor: "group-hover:from-purple-600/40 group-hover:to-pink-500/40",
     span: "md:col-span-1 md:row-span-2",
     mediaType: "image",
-    // Shopping/Ecommerce Concept
-    mediaUrl: "https://images.pexels.com/photos/34577/pexels-photo.jpg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
-    // Shopping Interaction
-    demoUrl: "https://images.pexels.com/photos/5632402/pexels-photo-5632402.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1"
+    mediaUrl: "https://images.pexels.com/photos/7089398/pexels-photo-7089398.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
+    demoUrl: "https://images.pexels.com/photos/7089398/pexels-photo-7089398.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1"
   },
   {
-    id: "dropbox-clone",
-    title: "Dropbox Clone",
-    category: "Cloud Storage",
-    description: "Secure file storage with drag-and-drop & metadata.",
-    longDescription: "A functional clone of Dropbox allowing users to upload, organize, and manage files in the cloud. Features real-time updates and secure authentication.",
-    techStack: ["React", "Firebase", "Tailwind CSS"],
-    repo: "https://github.com/fawazv/dropbox-clone",
+    id: "la-empresa-website",
+    title: "La Empresa Website",
+    category: "Web Design",
+    description: "Official website design and branding for organization.",
+    longDescription: "Designed and developed the official website for La Empresa organization. Handled complete branding, UI/UX design, and social media promotion strategies.",
+    techStack: ["HTML", "CSS", "JavaScript"],
+    repo: "https://github.com/trilokn2806",
     demo: "#",
     color: "from-orange-500/20 to-red-500/20",
     hoverColor: "group-hover:from-orange-500/40 group-hover:to-red-500/40",
     span: "md:col-span-1 md:row-span-1",
     mediaType: "image",
-    // Cloud/Data Abstract
-    mediaUrl: "https://images.pexels.com/photos/1148820/pexels-photo-1148820.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
-    // File Management
-    demoUrl: "https://images.pexels.com/photos/3760067/pexels-photo-3760067.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1"
+    mediaUrl: "https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
+    demoUrl: "https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1"
   },
   {
-    id: "blog-microservices",
-    title: "Blog Platform",
-    category: "Microservices",
-    description: "Event-driven architecture with RabbitMQ.",
-    longDescription: "Built User, Post, and Comment services with API Gateway and RabbitMQ communication. Containerized with Docker Compose and automated pipeline via GitHub Actions.",
-    techStack: ["Node.js", "RabbitMQ", "Docker"],
-    repo: "https://github.com/fawazv/blog-microservice",
+    id: "react-learning",
+    title: "React Projects",
+    category: "Learning Journey",
+    description: "Collection of React projects built during training.",
+    longDescription: "Currently learning React as part of NTT DATA COE training. Building various projects to strengthen frontend development skills with modern frameworks.",
+    techStack: ["React", "JavaScript", "CSS"],
+    repo: "https://github.com/trilokn2806",
     demo: "#",
     color: "from-green-600/20 to-teal-500/20",
     hoverColor: "group-hover:from-green-600/40 group-hover:to-teal-500/40",
     span: "md:col-span-1 md:row-span-1",
     mediaType: "image",
-    // Typing/Code Abstract
-    mediaUrl: "https://images.pexels.com/photos/546819/pexels-photo-546819.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
-    // Server/Terminal
-    demoUrl: "https://images.pexels.com/photos/577585/pexels-photo-577585.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1"
-  },
-  {
-    id: "bookstore-app",
-    title: "Bookstore",
-    category: "MERN Stack",
-    description: "Book management with separate Frontend/Backend.",
-    longDescription: "Built RESTful APIs with Express.js and MongoDB for complete book management (CRUD). Developed a responsive React frontend integrated with Axios.",
-    techStack: ["MongoDB", "Express", "React"],
-    repo: "https://github.com/fawazv/bookstoreapp",
-    demo: "#",
-    color: "from-indigo-600/20 to-purple-500/20",
-    hoverColor: "group-hover:from-indigo-600/40 group-hover:to-purple-500/40",
-    span: "md:col-span-1 md:row-span-1",
-    mediaType: "image",
-    // Reading/Books
-    mediaUrl: "https://images.pexels.com/photos/207636/pexels-photo-207636.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
-    // Library/Shelf
-    demoUrl: "https://images.pexels.com/photos/159711/books-bookstore-book-reading-159711.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1"
-  },
-  {
-    id: "pixabay-gallery",
-    title: "Pixabay Gallery",
-    category: "API Integration",
-    description: "Image search gallery using Pixabay API.",
-    longDescription: "Implemented image search and responsive grid gallery using React, Tailwind CSS, and Axios. Integrated Pixabay API for fetching images.",
-    techStack: ["React", "Vite", "Tailwind"],
-    repo: "https://github.com/fawazv/1.-react-tailwind-pixabay-gallery",
-    demo: "#",
-    color: "from-pink-600/20 to-rose-500/20",
-    hoverColor: "group-hover:from-pink-600/40 group-hover:to-rose-500/40",
-    span: "md:col-span-1 md:row-span-1",
-    mediaType: "image",
-    // Color/Art
-    mediaUrl: "https://images.pexels.com/photos/1616403/pexels-photo-1616403.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
-    // Searching/Scanning
-    demoUrl: "https://images.pexels.com/photos/276452/pexels-photo-276452.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1"
-  },
-  {
-    id: "room-upload",
-    title: "Room Upload",
-    category: "Cloudinary",
-    description: "Secure image upload service details.",
-    longDescription: "Built secure image upload flow using Express, Multer, and Cloudinary SDK with TypeScript backend. Developed responsive React + Vite frontend.",
-    techStack: ["React", "Multer", "Cloudinary"],
-    repo: "https://github.com/fawazv/multer-cloudinary",
-    demo: "#",
-    color: "from-yellow-600/20 to-orange-500/20",
-    hoverColor: "group-hover:from-yellow-600/40 group-hover:to-orange-500/40",
-    span: "md:col-span-1 md:row-span-1",
-    mediaType: "image",
-    // Data Transfer
-    mediaUrl: "https://images.pexels.com/photos/1148820/pexels-photo-1148820.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
-    // Upload/Processing
-    demoUrl: "https://images.pexels.com/photos/443383/pexels-photo-443383.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1"
+    mediaUrl: "https://images.pexels.com/photos/11035380/pexels-photo-11035380.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
+    demoUrl: "https://images.pexels.com/photos/11035380/pexels-photo-11035380.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1"
   },
 ];
 
-const INITIAL_VISIBLE_COUNT = 5;
+const INITIAL_VISIBLE_COUNT = 4;
 
 export default function Projects() {
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -198,9 +136,6 @@ export default function Projects() {
                         
                         {/* Darkener */}
                         <div className="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-colors duration-500" />
-
-                        {/* Noise */}
-                        <div className="absolute inset-0 opacity-[0.05] bg-[url('https://grainy-gradients.vercel.app/noise.svg')]" />
 
                         <div className="absolute inset-0 p-8 flex flex-col justify-between z-10">
                             <div className="flex justify-between items-start">
